@@ -41,10 +41,11 @@ importable by downstream tools. The main features are:
    Neural ODEs), (2) ML in the observable/measurement model linking simulations
    to data, and (3) ML upstream of the ODE, mapping high-dimensional inputs
    (e.g., images) to ODE model parameters. See figure above.
--  **Import across ecosystems.** PEtab SciML problems can be imported into
-   state-of-the-art toolboxes for dynamic-model training in Julia
-   (`PEtab.jl <https://github.com/sebapersson/PEtab.jl>`_) and Python/JAX
-   (`AMICI <https://github.com/AMICI-dev/AMICI>`_).
+-  **Import across ecosystems.** Load PEtab SciML problems in Julia
+   (`PEtab.jl <https://github.com/sebapersson/PEtab.jl>`_), Python
+   (`AMICI <https://github.com/AMICI-dev/AMICI>`_ or sbmlsim), or Rust
+   (sbmlsim-core). You can also fit small problems in the browser at
+   PEtab.de. See :ref:`software_support` for examples and links.
 -  **Broad support for ML architectures.** A diverse set of ML architectures
    can be specified via an exchangeable PEtab SciML YAML format (supports
    export from PyTorch modules), or via importer-specific libraries (e.g.,

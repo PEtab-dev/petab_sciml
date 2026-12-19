@@ -11,8 +11,8 @@ Feel free to use it in any presentation or publication that uses PEtab SciML.
 
    .. image:: logo/logo_light.png
       :class: only-light
+      :alt: PEtab SciML
 
    .. image:: logo/logo_dark.png
       :class: only-dark
-
-   .. container:: caption
+      :alt: PEtab SciML
