@@ -43,9 +43,14 @@ importable by downstream tools. The main features are:
    (e.g., images) to ODE model parameters. See figure above.
 -  **Import across ecosystems.** Load PEtab SciML problems in Julia
    (`PEtab.jl <https://github.com/sebapersson/PEtab.jl>`_), Python
-   (`AMICI <https://github.com/AMICI-dev/AMICI>`_ or sbmlsim), or Rust
-   (sbmlsim-core). You can also fit small problems in the browser at
-   PEtab.de. See :ref:`software_support` for examples and links.
+   (`AMICI <https://github.com/AMICI-dev/AMICI>`_ or
+   `sbmlsim <https://matthiaskoenig.github.io/sbmlsim/petab_sciml/>`__),
+   or Rust
+   (`sbmlsim-core <https://matthiaskoenig.github.io/sbmlsim-core/petab_sciml/>`__).
+   You can also fit small problems in the browser with the
+   `PEtab.de executor <https://petab.de/docs/opening/#petab-sciml>`__.
+   `Try the decay example <https://petab.de/?example=sciml_decay>`__ or
+   see :ref:`software_support` for more examples.
 -  **Broad support for ML architectures.** A diverse set of ML architectures
    can be specified via an exchangeable PEtab SciML YAML format (supports
    export from PyTorch modules), or via importer-specific libraries (e.g.,
