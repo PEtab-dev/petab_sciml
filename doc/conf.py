@@ -8,8 +8,11 @@ import re
 
 # Copy CONTRIBUTING file here to avoid access issues.
 import shutil
+from itertools import groupby
 from pathlib import Path
+from textwrap import indent
 
+import nbformat
 import sphinx
 
 doc_path = Path(__file__).resolve().parent
@@ -38,6 +41,7 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx.ext.mathjax",
     "nbsphinx",
+    "sphinx_design",
     "IPython.sphinxext.ipython_console_highlighting",
     "sphinx_autodoc_typehints",
     # markdown files
@@ -131,6 +135,50 @@ def strip_mkdocs_admonitions(app, what, name, obj, options, lines):
     lines[:] = cleaned
 
 
+def notebook_tabs(app, docname, source):
+    """Render adjacent example cells as tabs, keeping them runnable in Jupyter."""
+    if not docname.startswith("examples/") or '"example_tab"' not in source[0]:
+        return
+
+    notebook = nbformat.reads(source[0], as_version=4)
+    cells = []
+    for tabbed, group in groupby(
+        notebook.cells, key=lambda cell: "example_tab" in cell.metadata
+    ):
+        if not tabbed:
+            cells.extend(group)
+            continue
+
+        rst = ".. tab-set::\n   :sync-group: simulator\n"
+        for cell in group:
+            title = cell.metadata.example_tab
+            rst += (
+                f"\n   .. tab-item:: {title}\n"
+                f"      :sync: {title}\n\n"
+                "      .. code-block:: python\n\n"
+                f"{indent(cell.source, ' ' * 9)}\n"
+            )
+        cells.append(
+            nbformat.v4.new_raw_cell(
+                rst, metadata={"raw_mimetype": "text/restructuredtext"}
+            )
+        )
+
+    notebook.cells = cells
+    source[0] = nbformat.writes(notebook)
+
+
+def copy_example_notebooks(app, exception):
+    """Offer the original code cells for download, not the rendered tab markup."""
+    if exception is None and app.builder.format == "html":
+        for path in (doc_path / "examples").glob("*/*.ipynb"):
+            target = Path(app.outdir) / path.relative_to(doc_path)
+            if target.is_file() and '"example_tab"' in path.read_text(encoding="utf-8"):
+                shutil.copyfile(path, target)
+
+
 def setup(app: sphinx.application.Sphinx):
+    app.connect("build-finished", copy_example_notebooks)
+    app.connect("source-read", notebook_tabs)
     app.connect("autodoc-skip-member", autodoc_skip_member, priority=0)
     app.connect("autodoc-process-docstring", strip_mkdocs_admonitions, priority=0)
